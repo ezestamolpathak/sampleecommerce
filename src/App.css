@@ -3,17 +3,24 @@
 @tailwind utilities;
 
 :root {
- --mainBlue:#2a2a72;
- --lightBlue:#009ffd;
- --mainWhite:#f3f3f3;
- --mainDark:#232528;
- --mainYellow:#ffa400;
+  --mainBlue: #4a90e2;
+  --lightBlue: #8ecae6;
+  --mainWhite: #ffffff;
+  --mainDark: #333333;
+  --mainYellow: #ffb703;
+  --mainRed: #d0021b;
 }
-.bg-slate-900{
-  background-color: #1F2937;
+.bg-dark {
+  background-color: var(--mainDark);
 }
-.bg-slate-800{
-  background-color: #2D3748;
+.bg-light {
+  background-color: var(--mainWhite);
+}
+.bg-primary {
+  background-color: var(--mainBlue);
+}
+.bg-secondary {
+  background-color: var(--lightBlue);
 }
 .themes{
   font-size:x-large;
@@ -31,17 +38,14 @@
   height: fit-content;
 }
 .hover:hover{
-  color: #009ffd;
+  color: var(--lightBlue);
 }
 .menubar{
-  border:#979393 1px solid;
-  padding-left: 3px; 
+  border: var(--mainWhite) 1px solid;
+  padding-left: 3px;
   padding-right: 3px;
   border-radius: 6px;
   font-size: x-large;
-}
-.bg-slate-200{
-  background-color: #b1bac4;
 }
 .resmenu{
   display: flex;
@@ -63,11 +67,11 @@
   margin-left: 20px;
 }
 body{
-  font-family:"Anton", sans-serif !important;
+  font-family:"Montserrat", sans-serif !important;
   color:var(--mainDark) !important;
 }
 .text-title{
-  font-family: 'Anton', cursive;
+  font-family: 'Montserrat', cursive;
   letter-spacing:0.3rem;
   text-transform: uppercase; 
 }

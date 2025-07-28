@@ -1,7 +1,6 @@
 import React from 'react';
 import {Switch,Route} from "react-router-dom";
 import './App.css';
-import "bootstrap/dist/css/bootstrap.min.css";
 import Navbar from "./components/Navbar";
 import ProductList from "./components/ProductList";
 import Details from "./components/Details";
@@ -15,7 +14,7 @@ function App() {
     <ThemeConsumer>
     {({ theme }) => (
     <React.Fragment>
-      <div className={theme? 'h-fit bg-slate-900' : 'h-fit'}>
+      <div className={theme? 'h-fit bg-dark' : 'h-fit'}>
       <Navbar />
       <Switch>
         <Route exact path="/" component={ProductList} />

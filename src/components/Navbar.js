@@ -50,7 +50,7 @@ class Navbar extends Component {
       <div>
         {isMobile ? (
           // Mobile View
-          <MobileNavWrapper className="navbar nav-bar-expand-sm bg-slate-800 px-sm-5 w-100">
+          <MobileNavWrapper className="navbar nav-bar-expand-sm bg-primary px-sm-5 w-100">
             <Link to="/" className="w-50">
               <img src={logo} alt="store" className="navbar-brand" />
             </Link>
@@ -59,7 +59,7 @@ class Navbar extends Component {
             </div>
             {menuOpen && (
               <div className=" resmenu w-100 ">
-                <NavLink to="/" className={({ isActive }) => isActive ? "text-primary" : "text-white hover"}>
+                <NavLink to="/" className={({ isActive }) => isActive ? "text-secondary" : "text-white hover"}>
                   Products
                 </NavLink>
                 <ProductConsumer>
@@ -86,7 +86,7 @@ class Navbar extends Component {
           </MobileNavWrapper>
         ) : (
           // Desktop View
-          <DesktopNavWrapper className="navbar nav-bar-expand-sm bg-slate-800 px-sm-5">
+          <DesktopNavWrapper className="navbar nav-bar-expand-sm bg-primary px-sm-5">
             <Link to="/">
               <img src={logo} alt="store" className="navbar-brand" />
             </Link>

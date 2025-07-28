@@ -12,7 +12,7 @@ class ProductList extends React.Component {
           <ProductConsumer>
             {(value) => (
               value.products.length > 0 ?
-                <div className={theme ? 'py-5 bg-slate-900' : 'py-5 bg-slate-200'}>
+                <div className={theme ? 'py-5 bg-dark' : 'py-5 bg-light'}>
                   <div className="container">
                     <div>
                       <Title className="text-light" name="our" title="products" />
@@ -25,7 +25,7 @@ class ProductList extends React.Component {
                   </div>
                 </div>
                 :
-                <div className={theme ? 'py-5 bg-slate-900' : 'py-5 bg-slate-200'}>
+                <div className={theme ? 'py-5 bg-dark' : 'py-5 bg-light'}>
                   <div className="row">
                     <div className="col-10 mx-auto text-center text-title text-primary">
                       <text style={{

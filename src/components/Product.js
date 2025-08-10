@@ -1,5 +1,5 @@
 import React, { Component } from 'react'
-import styled from 'styled-components';
+// ...existing code...
 import {Link} from 'react-router-dom';
 import {ProductConsumer} from '../context';
 import PropTypes from 'prop-types';
@@ -11,34 +11,37 @@ export default class Product extends Component {
         return (
             <ThemeConsumer>
         {({ theme }) => (
-            <ProducrWrapper className="col-9 mx-auto col-md-6 col-lg-3 my-3">
-               <div className={theme ? "card bg-dark" : "card"}>
+            <div className="col-9 mx-auto col-md-6 col-lg-3 my-3">
+               <div className={`bg-white dark:bg-gray-800 rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col h-full group`}>
                 <ProductConsumer>
-                        {value => (<div className="img-container p-5" onClick={() => value.handleDetail(id)}>
+                        {value => (
+                          <div className="relative overflow-hidden p-5 flex-1 flex flex-col justify-between" onClick={() => value.handleDetail(id)}>
                             <Link to="/details">
-                                <img src={img} alt="product" className="card-img-top" />
+                                <img src={img} alt="product" className="w-full h-48 object-contain rounded-lg transform group-hover:scale-105 transition-transform duration-300" />
                             </Link>
-                            <button className="cart-btn" disabled={inCart ? true : false}
+                            <button className={`absolute bottom-4 right-4 px-3 py-2 rounded-lg bg-blue-500 text-white text-lg shadow-lg transition-all duration-300 ${inCart ? 'opacity-50 cursor-not-allowed' : 'hover:bg-blue-600'}`}
+                                disabled={inCart}
                                 onClick={() => {
                                     value.addToCart(id);
                                     value.openModal(id);
                                 }}>
-                                {inCart ? (<p className="text-capitalize mb-0" disabled>{""}in Cart</p>)
+                                {inCart ? (<span className="text-sm">In Cart</span>)
                                     : (<i className="fas fa-cart-plus" />)}
                             </button>
-                        </div>)}
+                        </div>
+                        )}
                 </ProductConsumer>
-                 <div className={theme ? "card-footer d-flex justify-content-between bg-dark" : "card-footer d-flex justify-content-between"}>
-                     <p className={theme ? "align-self-center mb-0 text-light" : "align-self-center mb-0"}>
+                 <div className={`flex items-center justify-between px-4 py-3 border-t ${theme ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-200'}`}>
+                     <p className={`font-medium ${theme ? 'text-white' : 'text-gray-800'}`}>
                          {title}
                      </p>
-                     <h5 className={theme ? "text-primary font-italic mb-0" : "text-blue font-italic mb-0"}>
+                     <h5 className={`font-semibold ${theme ? 'text-blue-400' : 'text-blue-600'}`}>
                          <span className="mr-1">$</span>
                          {price}
                      </h5>
                  </div>
                </div>
-            </ProducrWrapper>
+            </div>
               )}
               </ThemeConsumer>
         );
@@ -53,52 +56,4 @@ Product.propTypes = {
         inCart:PropTypes.bool
     }).isRequired
 }
-const ProducrWrapper =styled.div`
-.card{
-    border-color:tranparent;
-    transition:all 1s linear;
-}
-.card-footer{
-    background:transparent;
-    border-top:transparent;
-    transition:all 1s linear;
-}
-&:hover{
-    .card{
-        border:0.04rem solid rgba(0,0,0,0.2);
-        box-shadow:2px 2px 5px 0px rgba(0,0,0,0.2);
-    }
-    .card-footer{
-        background:rgba(247,247,247);
-    }
-}
-.img-container{
-    position:relative;
-    overflow:hidden;
-}
-.card-img-top{
-     transition:all 1s linear;
-}
-.img-container:hover .card-img-top{
-    transform:scale(1.2);
-}
-.cart-btn{
-    position:absolute;
-    bottom:0;
-    right:0;
-    padding:0.2rem 0.4rem;
-    background:var(--lightBlue);
-    color:var(--mainWhite);
-    font-size:1.4rem;
-    border-radius:0.5 rem 0 0 0;
-    transform:translate(100%, 100%);
-    transition:all 1s linear;
-}
-.img-container:hover .cart-btn{
-    transform:translate(0, 0);
-}
-.cart-btn:hover{
-    color:var(--mainBlue);
-    cursor:pointer;
-}
-`;
+// ...existing code...

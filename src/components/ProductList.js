@@ -12,31 +12,21 @@ class ProductList extends React.Component {
           <ProductConsumer>
             {(value) => (
               value.products.length > 0 ?
-                <div className={theme ? 'py-5 bg-slate-900' : 'py-5 bg-slate-200'}>
-                  <div className="container">
-                    <div>
-                      <Title className="text-light" name="our" title="products" />
-                      <div className="row">
-                        {value.products.map((product) => {
-                          return <Product key={product.id} product={product} />;
-                        })}
-                      </div>
+                <div className={theme ? 'py-8 bg-gray-900 min-h-screen' : 'py-8 bg-gray-100 min-h-screen'}>
+                  <div className="max-w-7xl mx-auto px-4">
+                    <Title className={theme ? 'text-white mb-8' : 'text-gray-800 mb-8'} name="our" title="products" />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+                      {value.products.map((product) => (
+                        <Product key={product.id} product={product} />
+                      ))}
                     </div>
                   </div>
                 </div>
                 :
-                <div className={theme ? 'py-5 bg-slate-900' : 'py-5 bg-slate-200'}>
-                  <div className="row">
-                    <div className="col-10 mx-auto text-center text-title text-primary">
-                      <text style={{
-                        color: 'red'
-                      }}>Sorry, no results found!</text>
-                    </div>
-                    <div className="col-10 mx-auto text-center text-title text-primary">
-                      <text style={{
-                        color: 'balck'
-                      }}>Please check the spelling or try searching for something else</text>
-                    </div>
+                <div className={theme ? 'py-8 bg-gray-900 min-h-screen' : 'py-8 bg-gray-100 min-h-screen'}>
+                  <div className="flex flex-col items-center justify-center h-64">
+                    <p className="text-2xl font-semibold text-red-500 mb-2">Sorry, no results found!</p>
+                    <p className="text-lg text-gray-500">Please check the spelling or try searching for something else.</p>
                   </div>
                 </div>
 

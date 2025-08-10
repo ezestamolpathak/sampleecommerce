@@ -1,7 +1,6 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
 import logo from '../logo.svg';
-import styled from 'styled-components';
 import { ButtonContainer } from './Button';
 import { ThemeContext } from './context/ThemeContexts';
 import { FaRegMoon } from 'react-icons/fa';
@@ -47,96 +46,70 @@ class Navbar extends Component {
     const { isMobile, menuOpen } = this.state;
 
     return (
-      <div>
+      <nav className="bg-white dark:bg-gray-900 shadow-md px-4 py-2 flex items-center justify-between w-full">
+        <Link to="/" className="flex items-center gap-2">
+          <img src={logo} alt="store" className="h-10 w-10" />
+          <span className="text-xl font-bold text-gray-800 dark:text-white">E-Commerce</span>
+        </Link>
         {isMobile ? (
-          // Mobile View
-          <MobileNavWrapper className="navbar nav-bar-expand-sm bg-slate-800 px-sm-5 w-100">
-            <Link to="/" className="w-50">
-              <img src={logo} alt="store" className="navbar-brand" />
-            </Link>
-            <div className="text-white w-50 menu" onClick={this.handleMenu}>
-              <AiOutlineMenu className="menubar" />
-            </div>
+          <div className="flex items-center">
+            <button className="text-gray-800 dark:text-white text-2xl" onClick={this.handleMenu}>
+              <AiOutlineMenu />
+            </button>
             {menuOpen && (
-              <div className=" resmenu w-100 ">
-                <NavLink to="/" className={({ isActive }) => isActive ? "text-primary" : "text-white hover"}>
+              <div className="absolute top-16 left-0 w-full bg-white dark:bg-gray-900 shadow-lg flex flex-col items-center py-4 z-50">
+                <NavLink to="/" className={({ isActive }) => isActive ? "text-blue-600 font-semibold mb-2" : "text-gray-800 dark:text-white mb-2"}>
                   Products
                 </NavLink>
                 <ProductConsumer>
-                  {value => (<li style={{
-                    listStyleType: 'none'
-                  }}>
-                    <input placeholder='Search for products' onChange={(e) => {
-                      value.filterProducts(e.target.value);
-                    }}>
-                    </input>
-                  </li>)
-                  }
+                  {value => (
+                    <input
+                      className="border rounded px-2 py-1 mb-2 w-4/5 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white"
+                      placeholder="Search for products"
+                      onChange={e => value.filterProducts(e.target.value)}
+                    />
+                  )}
                 </ProductConsumer>
-                <Link className="text-white bg-transparent themes" onClick={toggleTheme}>
-                  {theme ? <h6>Dark Mode <FaRegMoon /></h6> : <h6>Light Mode <GoSun /></h6>}
-                </Link>
-                <Link to="/cart" className="ml-auto">
+                <button className="text-gray-800 dark:text-white mb-2 flex items-center gap-1" onClick={toggleTheme}>
+                  {theme ? <><FaRegMoon /> <span>Dark Mode</span></> : <><GoSun /> <span>Light Mode</span></>}
+                </button>
+                <Link to="/cart" className="w-4/5">
                   <ButtonContainer>
-                    <i className="fas fa-cart-plus">my cart</i>
+                    <i className="fas fa-cart-plus mr-2"></i>My Cart
                   </ButtonContainer>
                 </Link>
               </div>
             )}
-          </MobileNavWrapper>
+          </div>
         ) : (
-          // Desktop View
-          <DesktopNavWrapper className="navbar nav-bar-expand-sm bg-slate-800 px-sm-5">
-            <Link to="/">
-              <img src={logo} alt="store" className="navbar-brand" />
-            </Link>
-            <ul className="navbar-nav align-items-center">
-              <li className="nav-item ml-5">
-                <Link to="/" className="nav-link">
-                  Products
-                </Link>
-              </li>
-            </ul>
-            <ul className="navbar-nav align-items-center">
-              <ProductConsumer>
-                {value => (<li className="nav-item ml-5">
-                  <input placeholder='Search for products' onChange={(e) => {
-                    value.filterProducts(e.target.value);
-                  }}>
-                  </input>
-                </li>)
-                }
-              </ProductConsumer>
-            </ul>
-            <Link to="/cart" className="ml-auto">
+          <div className="flex items-center gap-6">
+            <NavLink to="/" className={({ isActive }) => isActive ? "text-blue-600 font-semibold" : "text-gray-800 dark:text-white"}>
+              Products
+            </NavLink>
+            <ProductConsumer>
+              {value => (
+                <input
+                  className="border rounded px-2 py-1 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white"
+                  placeholder="Search for products"
+                  onChange={e => value.filterProducts(e.target.value)}
+                />
+              )}
+            </ProductConsumer>
+            <button className="text-gray-800 dark:text-white text-xl" onClick={toggleTheme}>
+              {theme ? <FaRegMoon /> : <GoSun />}
+            </button>
+            <Link to="/cart">
               <ButtonContainer>
-                <i className="fas fa-cart-plus">my cart</i>
+                <i className="fas fa-cart-plus mr-2"></i>My Cart
               </ButtonContainer>
             </Link>
-            <div className="text-white bg-transparent themes mainmenu" onClick={toggleTheme}>
-              {theme ? <FaRegMoon /> : <GoSun />}
-            </div>
-          </DesktopNavWrapper>
+          </div>
         )}
-      </div>
+      </nav>
     );
   }
 }
 
-const NavWrapper = styled.nav`
-  .nav-link {
-    color: var(--mainWhite) !important;
-    font-size: 1.3rem;
-    text-transform: capitalize;
-  }
-`;
-
-const MobileNavWrapper = styled(NavWrapper)`
-  /* Add mobile-specific styles here */
-`;
-
-const DesktopNavWrapper = styled(NavWrapper)`
-  /* Add desktop-specific styles here */
-`;
+// ...existing code...
 
 export default Navbar;

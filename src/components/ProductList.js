@@ -5,43 +5,54 @@ import { ProductConsumer } from '../context';
 import { ThemeConsumer } from './context/ThemeContexts';
 
 class ProductList extends React.Component {
+  state = {
+    showTopRated: false,
+  };
+
+  toggleTopRated = () => {
+    this.setState((prevState) => ({ showTopRated: !prevState.showTopRated }));
+  };
+
   render() {
     return (
       <ThemeConsumer>
         {({ theme }) => (
           <ProductConsumer>
-            {(value) => (
-              value.products.length > 0 ?
+            {(value) => {
+              const productsToShow = this.state.showTopRated
+                ? value.products.filter((product) => product.rating >= 4.5)
+                : value.products;
+
+              return (
                 <div className={theme ? 'py-5 bg-slate-900' : 'py-5 bg-slate-200'}>
                   <div className="container">
-                    <div>
-                      <Title className="text-light" name="our" title="products" />
-                      <div className="row">
-                        {value.products.map((product) => {
-                          return <Product key={product.id} product={product} />;
-                        })}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                :
-                <div className={theme ? 'py-5 bg-slate-900' : 'py-5 bg-slate-200'}>
-                  <div className="row">
-                    <div className="col-10 mx-auto text-center text-title text-primary">
-                      <text style={{
-                        color: 'red'
-                      }}>Sorry, no results found!</text>
-                    </div>
-                    <div className="col-10 mx-auto text-center text-title text-primary">
-                      <text style={{
-                        color: 'balck'
-                      }}>Please check the spelling or try searching for something else</text>
-                    </div>
-                  </div>
-                </div>
+                    {/* Top Rated Products Button on LEFT */}
+                 <div className="mb-4 flex justify-start">
+  <button
+    onClick={this.toggleTopRated}
+    className="px-5 py-2 font-semibold rounded !bg-white-600 !text-white hover:!bg-red-700 shadow-md transition-all duration-300"
+  >
+    {this.state.showTopRated ? 'Show All Products' : 'Top Rated Products'}
+  </button>
+</div>
 
-            )
-            }
+                    <Title className="text-light" name="our" title="products" />
+
+                    <div className="row">
+                      {productsToShow.length > 0 ? (
+                        productsToShow.map((product) => (
+                          <Product key={product.id} product={product} />
+                        ))
+                      ) : (
+                        <div className="col-10 mx-auto text-center text-title text-primary">
+                          <p style={{ color: 'red' }}>Sorry, no results found!</p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            }}
           </ProductConsumer>
         )}
       </ThemeConsumer>
